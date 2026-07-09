@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantumPortal - Interactive Atom World</title>
+  <meta name="description" content="Explore the structure of the atom through interactive builders, physics simulators, quantum arcade games, and chemistry escape rooms.">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom CSS Link -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <!-- Dynamic Particle Canvas Background -->
+  <canvas class="particles-container" id="bg-particles"></canvas>
+
+  <!-- App Shell -->
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon-wrapper">
+          <i data-lucide="atom" class="logo-icon animate-spin-slow"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Quantum<span class="text-cyan">Portal</span></span>
+          <span class="logo-subtitle">Interactive Atom Laboratory</span>
+        </div>
+      </div>
+      
+      <!-- Dashboard Stats -->
+      <div class="header-stats">
+        <div class="stat-badge level-badge">
+          <i data-lucide="sparkles" class="text-violet"></i>
+          <span>Level: <strong id="global-level">1</strong></span>
+        </div>
+        <div class="stat-badge score-badge" id="header-score-badge">
+          <i data-lucide="star" class="text-amber"></i>
+          <span>XP: <strong id="global-score">0</strong></span>
+        </div>
+        <div class="stat-badge badges-badge">
+          <i data-lucide="award" class="text-emerald"></i>
+          <span>Badges: <strong id="global-badges">0/5</strong></span>
+        </div>
+      </div>
+      
+      <!-- Audio and Theme Toggles -->
+      <div class="header-actions">
+        <button id="sound-toggle-btn" class="header-btn" title="Toggle Sound">
+          <i data-lucide="volume-2" id="sound-icon"></i>
+        </button>
+        <button id="theme-toggle-btn" class="header-btn" title="Toggle Dark/Light Mode">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="main-nav">
+      <button class="nav-tab active" data-tab="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-tab" data-tab="builder">
+        <i data-lucide="wrench"></i>
+        <span>Atom Builder</span>
+      </button>
+      <button class="nav-tab" data-tab="rutherford">
+        <i data-lucide="radar"></i>
+        <span>Gold Foil Sim</span>
+      </button>
+      <button class="nav-tab" data-tab="game">
+        <i data-lucide="gamepad-2"></i>
+        <span>Quantum Leap</span>
+      </button>
+      <button class="nav-tab" data-tab="quiz">
+        <i data-lucide="shield-alert"></i>
+        <span>Reactor Escape</span>
+      </button>
+    </nav>
+
+    <!-- App Content Area -->
+    <main class="app-content">
+      
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="dashboard-view" class="tab-view active">
+        <div class="dashboard-hero">
+          <div class="hero-content">
+            <h1>Journey Into The Heart of Matter</h1>
+            <p>Welcome to the subatomic realm! Everything around you is built of microscopic blocks called atoms. Play with protons, neutrons, and electrons, simulate historic experiments, and master quantum mechanics through interactive games.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="switchTab('builder')">
+                <i data-lucide="flask-conical"></i> Enter Atom Lab
+              </button>
+              <button class="btn btn-secondary" onclick="switchTab('game')">
+                <i data-lucide="play"></i> Play Quantum Leap
+              </button>
+            </div>
+          </div>
+          <div class="hero-graphic">
+            <div class="glow-atom">
+              <div class="glow-nucleus"></div>
+              <div class="glow-orbit orbit-1">
+                <div class="glow-electron"></div>
+              </div>
+              <div class="glow-orbit orbit-2">
+                <div class="glow-electron"></div>
+              </div>
+              <div class="glow-orbit orbit-3">
+                <div class="glow-electron"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subatomic Reference Grid -->
+        <div class="section-title">
+          <h2>Subatomic Basics</h2>
+          <p>The three fundamental components of an atom</p>
+        </div>
+        
+        <div class="info-grid">
+          <div class="info-card border-red">
+            <div class="card-header">
+              <i data-lucide="plus-circle" class="text-red"></i>
+              <h3>Proton</h3>
+            </div>
+            <p>Positively charged particle located in the nucleus. The number of protons determines the <strong>identity</strong> of the element.</p>
+            <div class="card-stats">
+              <span>Charge: <strong>+1</strong></span>
+              <span>Mass: <strong>~1 amu</strong></span>
+              <span>Location: <strong>Nucleus</strong></span>
+            </div>
+          </div>
+          
+          <div class="info-card border-gray">
+            <div class="card-header">
+              <i data-lucide="help-circle" class="text-muted"></i>
+              <h3>Neutron</h3>
+            </div>
+            <p>Neutral particle with no charge, resting in the nucleus. Neutrons provide nuclear stability by holding protons together.</p>
+            <div class="card-stats">
+              <span>Charge: <strong>0</strong></span>
+              <span>Mass: <strong>~1 amu</strong></span>
+              <span>Location: <strong>Nucleus</strong></span>
+            </div>
+          </div>
+          
+          <div class="info-card border-cyan">
+            <div class="card-header">
+              <i data-lucide="minus-circle" class="text-cyan"></i>
+              <h3>Electron</h3>
+            </div>
+            <p>Negatively charged particle orbiting the nucleus in energy levels (shells). Governs the atom's chemical bonds and reactivity.</p>
+            <div class="card-stats">
+              <span>Charge: <strong>-1</strong></span>
+              <span>Mass: <strong>~1/1840 amu</strong></span>
+              <span>Location: <strong>Shells</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- History of Atomic Models -->
+        <div class="section-title">
+          <h2>Timeline of Atomic Theory</h2>
+          <p>How our understanding of the atom evolved over time</p>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-badge">1803</div>
+            <div class="timeline-content">
+              <h3>Dalton's Billiard Ball</h3>
+              <p>John Dalton proposed that atoms are indivisible, indestructible solid spheres, and that all atoms of a given element are identical.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">1904</div>
+            <div class="timeline-content">
+              <h3>Thomson's Plum Pudding</h3>
+              <p>J.J. Thomson discovered the electron and modeled the atom as a positive "soup" embedded with tiny negative electrons (like chocolate chips in cookie dough).</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">1911</div>
+            <div class="timeline-content">
+              <h3>Rutherford's Nuclear Model</h3>
+              <p>Through his famous gold foil experiment, Ernest Rutherford discovered that atoms are mostly empty space with a tiny, dense, positively charged nucleus in the center.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">1913</div>
+            <div class="timeline-content">
+              <h3>Bohr's Planetary Model</h3>
+              <p>Niels Bohr refined the nuclear model by proposing that electrons orbit the nucleus in discrete energy levels (shells), jumping between orbits when absorbing/emitting light.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-badge">1932</div>
+            <div class="timeline-content">
+              <h3>Chadwick's Neutron Discovery</h3>
+              <p>James Chadwick discovered the neutron, resolving why atomic masses did not align with proton counts and completing our fundamental atomic picture.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges Showcase -->
+        <div class="section-title">
+          <h2>Earned Badges</h2>
+          <p>Complete challenges and activities to unlock achievements</p>
+        </div>
+
+        <div class="badges-grid">
+          <div class="badge-card locked" id="badge-nucleon">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="wrench"></i>
+            </div>
+            <h4>Nucleon Builder</h4>
+            <p>Construct a stable Lithium atom in the builder lab.</p>
+          </div>
+          
+          <div class="badge-card locked" id="badge-alpha">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="radar"></i>
+            </div>
+            <h4>Alpha Deflector</h4>
+            <p>Scatter an alpha particle 90° or more in the Gold Foil Simulator.</p>
+          </div>
+
+          <div class="badge-card locked" id="badge-quantum">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="gamepad-2"></i>
+            </div>
+            <h4>Quantum Jumper</h4>
+            <p>Reach Level 3 in the Quantum Leap arcade game.</p>
+          </div>
+
+          <div class="badge-card locked" id="badge-escape">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="shield-alert"></i>
+            </div>
+            <h4>Reactor Hero</h4>
+            <p>Solve all reactor terminal puzzles and unlock the safety doors.</p>
+          </div>
+
+          <div class="badge-card locked" id="badge-master">
+            <div class="badge-icon-wrapper">
+              <i data-lucide="crown"></i>
+            </div>
+            <h4>Master Physicist</h4>
+            <p>Gain 1000 XP across all activities.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ATOM BUILDER TAB -->
+      <section id="builder-view" class="tab-view">
+        <div class="lab-layout">
+          <!-- Canvas & HUD Info (Left) -->
+          <div class="lab-canvas-panel">
+            <div class="panel-header">
+              <h3>Interactive Atom Visualizer</h3>
+              <span class="badge" id="stability-indicator">Stable</span>
+            </div>
+            
+            <div class="visualizer-container">
+              <canvas id="atom-builder-canvas" width="500" height="500"></canvas>
+            </div>
+
+            <!-- Atom HUD Info -->
+            <div class="hud-dashboard">
+              <div class="hud-stat-box">
+                <span class="hud-label">Element Symbol</span>
+                <span class="hud-val large text-cyan" id="hud-symbol">H</span>
+              </div>
+              <div class="hud-stat-box">
+                <span class="hud-label">Element Name</span>
+                <span class="hud-val text-primary" id="hud-name">Hydrogen</span>
+              </div>
+              <div class="hud-stat-box">
+                <span class="hud-label">Atomic Number (Protons)</span>
+                <span class="hud-val text-red" id="hud-protons">1</span>
+              </div>
+              <div class="hud-stat-box">
+                <span class="hud-label">Mass Number (P + N)</span>
+                <span class="hud-val text-violet" id="hud-mass">1</span>
+              </div>
+              <div class="hud-stat-box">
+                <span class="hud-label">Net Charge</span>
+                <span class="hud-val" id="hud-charge">0</span>
+              </div>
+              <div class="hud-stat-box">
+                <span class="hud-label">Electron Config</span>
+                <span class="hud-val text-amber" id="hud-config">1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls & Challenges (Right) -->
+          <div class="lab-controls-panel">
+            <!-- Controls Pad -->
+            <div class="control-card">
+              <h3>Subatomic Particle Pad</h3>
+              <p class="card-desc">Add or remove particles to structure the nucleus and orbital shells.</p>
+              
+              <div class="particle-adjusters">
+                <!-- Protons -->
+                <div class="adjuster-row border-red-soft">
+                  <div class="adjuster-info">
+                    <span class="dot bg-red"></span>
+                    <div>
+                      <strong>Protons</strong>
+                      <small class="text-red">Positive Charge (+1)</small>
+                    </div>
+                  </div>
+                  <div class="adjuster-buttons">
+                    <button class="adjust-btn btn-minus" onclick="adjustParticle('protons', -1)">-</button>
+                    <span class="adjust-val" id="ctrl-protons">1</span>
+                    <button class="adjust-btn btn-plus" onclick="adjustParticle('protons', 1)">+</button>
+                  </div>
+                </div>
+
+                <!-- Neutrons -->
+                <div class="adjuster-row border-gray-soft">
+                  <div class="adjuster-info">
+                    <span class="dot bg-gray"></span>
+                    <div>
+                      <strong>Neutrons</strong>
+                      <small class="text-muted">Neutral Charge (0)</small>
+                    </div>
+                  </div>
+                  <div class="adjuster-buttons">
+                    <button class="adjust-btn btn-minus" onclick="adjustParticle('neutrons', -1)">-</button>
+                    <span class="adjust-val" id="ctrl-neutrons">0</span>
+                    <button class="adjust-btn btn-plus" onclick="adjustParticle('neutrons', 1)">+</button>
+                  </div>
+                </div>
+
+                <!-- Electrons -->
+                <div class="adjuster-row border-cyan-soft">
+                  <div class="adjuster-info">
+                    <span class="dot bg-cyan"></span>
+                    <div>
+                      <strong>Electrons</strong>
+                      <small class="text-cyan">Negative Charge (-1)</small>
+                    </div>
+                  </div>
+                  <div class="adjuster-buttons">
+                    <button class="adjust-btn btn-minus" onclick="adjustParticle('electrons', -1)">-</button>
+                    <span class="adjust-val" id="ctrl-electrons">1</span>
+                    <button class="adjust-btn btn-plus" onclick="adjustParticle('electrons', 1)">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pad-footer">
+                <button class="btn btn-secondary flex-1" onclick="autoBalanceAtom()">
+                  <i data-lucide="sparkles"></i> Auto-Balance
+                </button>
+                <button class="btn btn-danger" onclick="resetBuilder()" title="Reset to Empty">
+                  <i data-lucide="refresh-cw"></i> Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- Challenge Deck -->
+            <div class="control-card border-violet">
+              <h3>Lab Missions</h3>
+              <p class="card-desc">Construct these specific atoms to earn XP and unlock achievements!</p>
+              
+              <div class="mission-box">
+                <div class="mission-header">
+                  <span class="mission-number">Mission <span id="mission-index">1</span>/5</span>
+                  <span class="mission-xp">+150 XP</span>
+                </div>
+                <h4 id="mission-title">Build Helium-4 (Neutral)</h4>
+                <p class="mission-details" id="mission-desc">Build a neutral Helium atom with 2 protons, 2 neutrons, and 2 electrons.</p>
+                
+                <div class="mission-status-box" id="mission-status-banner">
+                  <i data-lucide="alert-circle" id="mission-status-icon"></i>
+                  <span id="mission-status-text">Requirements not met.</span>
+                </div>
+
+                <div class="mission-footer">
+                  <button class="btn btn-primary" id="btn-submit-mission" onclick="checkCurrentMission()">
+                    Submit Atom
+                  </button>
+                  <button class="btn btn-secondary btn-icon" id="btn-next-mission" onclick="nextMission()" disabled>
+                    <i data-lucide="arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RUTHERFORD SIMULATOR TAB -->
+      <section id="rutherford-view" class="tab-view">
+        <div class="lab-layout">
+          <!-- Simulation Canvas (Left) -->
+          <div class="lab-canvas-panel">
+            <div class="panel-header">
+              <h3>Rutherford Scattering Experiment</h3>
+              <div class="sim-view-toggle">
+                <button class="tab-pill active" id="btn-view-macro" onclick="setRutherfordView('macro')">Lab View</button>
+                <button class="tab-pill" id="btn-view-micro" onclick="setRutherfordView('micro')">Atomic Zoom</button>
+              </div>
+            </div>
+
+            <div class="visualizer-container relative">
+              <canvas id="rutherford-canvas" width="600" height="400"></canvas>
+              <!-- Info overlay -->
+              <div id="rutherford-toast" class="rutherford-hud-overlay hidden">
+                <i data-lucide="info"></i>
+                <span id="rutherford-toast-text">Laser beam active!</span>
+              </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="hud-dashboard flex-row">
+              <div class="hud-stat-box">
+                <span class="hud-label">Alpha Particles Fired</span>
+                <span class="hud-val text-cyan" id="ruth-stat-fired">0</span>
+              </div>
+              <div class="hud-stat-box">
+                <span class="hud-label">Undeflected (&lt;5°)</span>
+                <span class="hud-val text-emerald" id="ruth-stat-pass">0</span>
+              </div>
+              <div class="hud-stat-box">
+                <span class="hud-label">Scattered (5° to 90°)</span>
+                <span class="hud-val text-amber" id="ruth-stat-scatter">0</span>
+              </div>
+              <div class="hud-stat-box">
+                <span class="hud-label">Backscattered (&gt;90°)</span>
+                <span class="hud-val text-red" id="ruth-stat-back">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulation Settings (Right) -->
+          <div class="lab-controls-panel">
+            <div class="control-card">
+              <h3>Particle Emitter Controls</h3>
+              <p class="card-desc">Control the velocity and alignment of alpha particles (\(\alpha^{2+}\)).</p>
+              
+              <div class="slider-group">
+                <!-- Emitter stream mode -->
+                <div class="emitter-actions">
+                  <button class="btn btn-primary flex-1" id="btn-ruth-fire" onclick="toggleRutherfordFire()">
+                    <i data-lucide="play" id="ruth-fire-icon"></i> <span id="ruth-fire-text">Fire Stream</span>
+                  </button>
+                  <button class="btn btn-secondary" onclick="fireSingleRutherfordAlpha()">
+                    <i data-lucide="zap"></i> Single Shot
+                  </button>
+                </div>
+                
+                <hr class="divider">
+
+                <!-- Impact Parameter Adjuster (Only active in micro view) -->
+                <div class="slider-row" id="group-ruth-offset">
+                  <div class="slider-label">
+                    <span>Target Beam Offset</span>
+                    <strong id="val-ruth-offset">0 pm</strong>
+                  </div>
+                  <input type="range" id="slide-ruth-offset" min="-120" max="120" value="0" step="5" oninput="updateRutherfordParams()">
+                  <small class="slider-desc">Aims alpha particle at different distances from the nucleus center.</small>
+                </div>
+
+                <!-- Alpha Energy -->
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>Alpha Particle Speed</span>
+                    <strong id="val-ruth-speed">High (5 MeV)</strong>
+                  </div>
+                  <input type="range" id="slide-ruth-speed" min="15" max="35" value="25" step="1" oninput="updateRutherfordParams()">
+                  <small class="slider-desc">Higher speed particles resist deflection and carry more momentum.</small>
+                </div>
+
+                <!-- Foil Atomic Number -->
+                <div class="slider-row">
+                  <div class="slider-label">
+                    <span>Foil Material (Nuclear Charge)</span>
+                    <strong id="val-ruth-target">Gold (Z=79)</strong>
+                  </div>
+                  <input type="range" id="slide-ruth-target" min="13" max="82" value="79" step="1" oninput="updateRutherfordParams()">
+                  <small class="slider-desc">Foil atomic number determines the positive charge of the target nucleus.</small>
+                </div>
+              </div>
+
+              <div class="pad-footer">
+                <button class="btn btn-danger flex-1" onclick="resetRutherfordStats()">
+                  <i data-lucide="trash-2"></i> Clear Paths & Stats
+                </button>
+              </div>
+            </div>
+
+            <!-- Experiment Insight Card -->
+            <div class="control-card border-cyan">
+              <h3>Scientific Insights</h3>
+              <p class="card-desc">Rutherford fired positive alpha particles at gold foil. What did he observe?</p>
+              
+              <div class="learning-tips-box">
+                <div class="tip-item">
+                  <i data-lucide="check" class="text-emerald"></i>
+                  <span><strong>99.9% pass straight:</strong> Proves that the atom is overwhelmingly empty space!</span>
+                </div>
+                <div class="tip-item">
+                  <i data-lucide="check" class="text-amber"></i>
+                  <span><strong>Minor deflections:</strong> Positive alphas are repelled by a positive charge in the atom.</span>
+                </div>
+                <div class="tip-item">
+                  <i data-lucide="check" class="text-red"></i>
+                  <span><strong>Rare bounce back (1 in 20,000):</strong> Shows all positive charge and mass is packed in a tiny center (the nucleus).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. QUANTUM LEAP ARCADE GAME TAB -->
+      <section id="game-view" class="tab-view">
+        <div class="game-container">
+          <!-- Game Play Area -->
+          <div class="game-board-panel">
+            <div class="game-header">
+              <div class="game-hud-stat">
+                <span>Shield Integrity:</span>
+                <div class="energy-bar-bg">
+                  <div class="energy-bar-fill" id="game-shield-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="game-hud-stat">
+                <span>Score: <strong class="text-amber" id="game-score-val">0</strong></span>
+              </div>
+              <div class="game-hud-stat">
+                <span>Level: <strong class="text-cyan" id="game-level-val">1</strong></span>
+              </div>
+            </div>
+
+            <!-- Screen overlay panels (Start / Game Over / Victory) -->
+            <div class="game-screen-wrapper">
+              <canvas id="game-canvas" width="700" height="420"></canvas>
+              
+              <!-- Start Screen overlay -->
+              <div class="game-overlay-screen" id="game-start-screen">
+                <div class="overlay-inner">
+                  <i data-lucide="gamepad-2" class="hero-icon animate-glow-cyan"></i>
+                  <h2>Quantum Leap</h2>
+                  <p class="text-secondary subtitle">Navigate Bohr's shells, absorb matching photons, and emit light waves!</p>
+                  
+                  <div class="instructions-block">
+                    <h4>How to Play:</h4>
+                    <ul>
+                      <li>Use <kbd>↑</kbd> and <kbd>↓</kbd> (or W and S) to jump between Bohr shells (n=1 to n=4).</li>
+                      <li>To move up, you must collide with an incoming **Photon** of matching transition energy.</li>
+                      <li>Click **Spacebar** to leap back down; this will **emit** a photon of matching color!</li>
+                      <li>Dodge the purple **Cosmic Rays**! Hitting them drains your Shield Integrity.</li>
+                    </ul>
+                  </div>
+
+                  <button class="btn btn-primary btn-lg" onclick="startGame()">
+                    <i data-lucide="play-circle"></i> Start Game
+                  </button>
+                </div>
+              </div>
+
+              <!-- Game Over Screen -->
+              <div class="game-overlay-screen hidden" id="game-over-screen">
+                <div class="overlay-inner">
+                  <i data-lucide="skull" class="hero-icon text-red"></i>
+                  <h2>Electron Ionized!</h2>
+                  <p class="subtitle text-secondary">The atom lost integrity due to excessive cosmic ray damage.</p>
+                  <div class="final-score-box">
+                    <span>Final Score: <strong id="game-final-score">0</strong></span>
+                  </div>
+                  <button class="btn btn-primary" onclick="startGame()">
+                    <i data-lucide="rotate-ccw"></i> Try Again
+                  </button>
+                </div>
+              </div>
+
+              <!-- Level Success Screen -->
+              <div class="game-overlay-screen hidden" id="game-victory-screen">
+                <div class="overlay-inner">
+                  <i data-lucide="trophy" class="hero-icon text-amber animate-glow-amber"></i>
+                  <h2>Mission Accomplished!</h2>
+                  <p class="subtitle text-emerald" id="game-victory-text">You completed the level objective!</p>
+                  <div class="final-score-box">
+                    <span>Reward: <strong class="text-violet">+250 XP</strong></span>
+                  </div>
+                  <button class="btn btn-primary" id="btn-next-level" onclick="startNextLevel()">
+                    Next Level
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game Controls & Level Guide Panel (Bottom/Side) -->
+          <div class="game-rules-panel">
+            <div class="rules-card">
+              <h3>Bohr Transition Spectral Guide</h3>
+              <p class="card-desc">Absorb the incoming wavelengths to climb orbits. Emit light to jump down.</p>
+              
+              <div class="spectral-legend">
+                <div class="legend-row">
+                  <div class="photon-color bg-red"></div>
+                  <span class="legend-text"><strong>Red Photon (1.9 eV)</strong>: Triggers transition between <strong>n=2 <-> n=3</strong></span>
+                </div>
+                <div class="legend-row">
+                  <div class="photon-color bg-emerald"></div>
+                  <span class="legend-text"><strong>Green Photon (2.5 eV)</strong>: Triggers transition between <strong>n=2 <-> n=4</strong></span>
+                </div>
+                <div class="legend-row">
+                  <div class="photon-color bg-violet"></div>
+                  <span class="legend-text"><strong>Blue/UV Photon (10.2 eV)</strong>: Triggers transition between <strong>n=1 <-> n=2</strong></span>
+                </div>
+                <div class="legend-row">
+                  <div class="photon-color bg-white"></div>
+                  <span class="legend-text"><strong>Deep UV Photon (12.1 eV)</strong>: Triggers transition between <strong>n=1 <-> n=3</strong></span>
+                </div>
+              </div>
+              
+              <div class="objective-display border-violet">
+                <h4>Active Level Objective:</h4>
+                <div class="objective-box text-cyan" id="game-objective-desc">
+                  Level 1: Climb from Shell n=1 to Shell n=3 by collecting a Blue photon and then a Red photon.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. REACTOR ESCAPE QUIZ TAB -->
+      <section id="quiz-view" class="tab-view">
+        <div class="reactor-layout">
+          <!-- Terminal Panel (Left) -->
+          <div class="reactor-terminal-card">
+            <div class="reactor-header">
+              <div class="reactor-status">
+                <div class="siren-light animate-flash-red"></div>
+                <div class="reactor-title">
+                  <h3>REACTOR CORE STATUS</h3>
+                  <small class="text-danger" id="reactor-temperature">TEMP: 980K (Rising! Critical at 1500K)</small>
+                </div>
+              </div>
+              <div class="escape-progress-box">
+                <span>Core Overrides:</span>
+                <div class="stage-dots">
+                  <div class="stage-dot" id="stage-dot-1">1</div>
+                  <div class="stage-dot" id="stage-dot-2">2</div>
+                  <div class="stage-dot" id="stage-dot-3">3</div>
+                  <div class="stage-dot" id="stage-dot-4">4</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Puzzle Terminal Window -->
+            <div class="terminal-window">
+              <div class="terminal-header-bar">
+                <div class="dot bg-red"></div>
+                <div class="dot bg-amber"></div>
+                <div class="dot bg-emerald"></div>
+                <span class="terminal-title-text">core_bypass_terminal.sh</span>
+              </div>
+              
+              <div class="terminal-content" id="terminal-screen-container">
+                <!-- Welcome/Ready Screen -->
+                <div class="terminal-slide" id="term-intro">
+                  <p class="text-amber">WARNING: Nuclear core cooling fluid controls have been locked due to an unexpected power surge.</p>
+                  <p class="text-primary">To initiate cooling bypass, you must answer four diagnostic checks verifying the reactor's atomic properties.</p>
+                  <p class="text-muted">Enter correct values to update the bypass configuration keys. Wrong keys will trigger alerts!</p>
+                  <button class="btn btn-danger margin-t-20" onclick="startReactorBypass()">
+                    <i data-lucide="power"></i> Initialize Bypass
+                  </button>
+                </div>
+
+                <!-- Puzzle 1: Isotope Name -->
+                <div class="terminal-slide hidden" id="term-puzzle-1">
+                  <div class="puzzle-title">DIAGNOSTIC CHECK 0x01: ISOTOPE SCANNER</div>
+                  <p class="text-secondary mb-10">Sensors read the following subatomic counts in the cooling rod isotopes:</p>
+                  <div class="scan-box">
+                    <span>Protons: <strong class="text-red">6</strong></span>
+                    <span>Neutrons: <strong class="text-muted">8</strong></span>
+                    <span>Electrons: <strong class="text-cyan">6</strong></span>
+                  </div>
+                  <p class="text-secondary mt-15">Decrypt the isotope name. (Format: Element-Mass, e.g., Helium-4)</p>
+                  <div class="terminal-input-row">
+                    <span class="prompt">></span>
+                    <input type="text" id="quiz-ans-1" placeholder="Enter Isotope Name" autocomplete="off" onkeyup="checkEnterKey(event, 1)">
+                    <button class="btn btn-primary" onclick="submitPuzzle(1)">Verify</button>
+                  </div>
+                  <div class="error-msg text-red hidden" id="quiz-err-1">INCORRECT DECRYPTION KEY. TRY AGAIN.</div>
+                </div>
+
+                <!-- Puzzle 2: Noble Gas config -->
+                <div class="terminal-slide hidden" id="term-puzzle-2">
+                  <div class="puzzle-title">DIAGNOSTIC CHECK 0x02: SPECTRAL GAS IDENTIFIER</div>
+                  <p class="text-secondary">Reactor containment gas is detected with electron configuration:</p>
+                  <div class="config-display">
+                    <span class="shell-ring">K: 2</span>
+                    <span class="shell-ring">L: 8</span>
+                    <span class="shell-ring">M: 5</span>
+                  </div>
+                  <p class="text-secondary mt-15">Find the name of this Period 3 non-metal element.</p>
+                  <div class="terminal-input-row">
+                    <span class="prompt">></span>
+                    <input type="text" id="quiz-ans-2" placeholder="Enter Element Name" autocomplete="off" onkeyup="checkEnterKey(event, 2)">
+                    <button class="btn btn-primary" onclick="submitPuzzle(2)">Verify</button>
+                  </div>
+                  <div class="error-msg text-red hidden" id="quiz-err-2">INVALID ELEMENT CODE. SCAN ELEMENTS GRID.</div>
+                </div>
+
+                <!-- Puzzle 3: Scientist Match -->
+                <div class="terminal-slide hidden" id="term-puzzle-3">
+                  <div class="puzzle-title">DIAGNOSTIC CHECK 0x03: HISTORICAL ALIGNMENT</div>
+                  <p class="text-secondary">Align the historic atomic models with their primary creators to restore core memory bank:</p>
+                  
+                  <div class="matching-container">
+                    <div class="match-row">
+                      <label>Plum Pudding Model:</label>
+                      <select id="quiz-match-1">
+                        <option value="">-- Select Scientist --</option>
+                        <option value="thomson">J.J. Thomson</option>
+                        <option value="rutherford">Ernest Rutherford</option>
+                        <option value="bohr">Niels Bohr</option>
+                      </select>
+                    </div>
+                    <div class="match-row">
+                      <label>Nuclear Model:</label>
+                      <select id="quiz-match-2">
+                        <option value="">-- Select Scientist --</option>
+                        <option value="thomson">J.J. Thomson</option>
+                        <option value="rutherford">Ernest Rutherford</option>
+                        <option value="bohr">Niels Bohr</option>
+                      </select>
+                    </div>
+                    <div class="match-row">
+                      <label>Planetary (Shells) Model:</label>
+                      <select id="quiz-match-3">
+                        <option value="">-- Select Scientist --</option>
+                        <option value="thomson">J.J. Thomson</option>
+                        <option value="rutherford">Ernest Rutherford</option>
+                        <option value="bohr">Niels Bohr</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="terminal-input-row mt-15">
+                    <button class="btn btn-primary w-100" onclick="submitPuzzle(3)">Verify Alignment</button>
+                  </div>
+                  <div class="error-msg text-red hidden" id="quiz-err-3">THEORY MISALIGNMENT. SYSTEM LOCK PREVENTED.</div>
+                </div>
+
+                <!-- Puzzle 4: Oxygen Valency -->
+                <div class="terminal-slide hidden" id="term-puzzle-4">
+                  <div class="puzzle-title">DIAGNOSTIC CHECK 0x04: REACTIVITY CORE CALCULATION</div>
+                  <p class="text-secondary">Reactor coolant contains heavy oxygen ions. We need the fundamental reactivity coefficient.</p>
+                  <p class="text-amber">"Oxygen has atomic number Z = 8. How many electrons does a neutral oxygen atom need to gain to complete its valence shell? (What is its valency?)"</p>
+                  <div class="terminal-input-row mt-15">
+                    <span class="prompt">></span>
+                    <input type="number" id="quiz-ans-4" placeholder="Enter Numeric Valency" autocomplete="off" onkeyup="checkEnterKey(event, 4)">
+                    <button class="btn btn-primary" onclick="submitPuzzle(4)">Verify Valency</button>
+                  </div>
+                  <div class="error-msg text-red hidden" id="quiz-err-4">MATH ERROR. RECALCULATING VALENCE SHELL.</div>
+                </div>
+
+                <!-- Success Screen -->
+                <div class="terminal-slide hidden" id="term-success">
+                  <div class="success-screen-layout">
+                    <i data-lucide="shield-check" class="success-icon animate-pulse text-emerald"></i>
+                    <h3 class="text-emerald">BYPASS SUCCESSFUL</h3>
+                    <p class="text-primary">Reactor coolant valves have been unlocked. Core temperature stabilizing.</p>
+                    <p class="text-secondary">You saved the reactor facility and completed your subatomic training!</p>
+                    <div class="xp-banner">+300 XP Awarded</div>
+                  </div>
+                </div>
+
+                <!-- Game Over Meltdown Screen -->
+                <div class="terminal-slide hidden" id="term-meltdown">
+                  <div class="meltdown-screen-layout">
+                    <i data-lucide="alert-triangle" class="meltdown-icon text-red"></i>
+                    <h3 class="text-red">REACTOR MELTDOWN</h3>
+                    <p class="text-secondary">Time expired before the codes could be decrypted. The reactor core melted down.</p>
+                    <button class="btn btn-danger margin-t-20" onclick="startReactorBypass()">
+                      <i data-lucide="power"></i> Restart System
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explanation Panel (Right) -->
+          <div class="reactor-info-card">
+            <div class="control-card border-red">
+              <h3>Bypass Manual</h3>
+              <p class="card-desc">Keep your head cool and consult this handbook to solve the reactor problems.</p>
+              
+              <div class="handbook-sections">
+                <div class="handbook-sec">
+                  <h5>1. Isotope Names</h5>
+                  <p>Isotopes are named by their element followed by their mass number (Protons + Neutrons). E.g. Carbon-12 has 6 Protons + 6 Neutrons.</p>
+                </div>
+                <div class="handbook-sec">
+                  <h5>2. Valency Rules</h5>
+                  <p>Valency is the combining capacity of an element. For non-metals, it is typically (8 - valence electrons). Oxygen (Z=8) has configuration 2, 6, so it needs 2 electrons to reach 8.</p>
+                </div>
+                <div class="handbook-sec">
+                  <h5>3. Shell Capacities</h5>
+                  <p>Shells fill in order: K=2 max, L=8 max, M=8 max. Element configuration 2, 8, 5 means it has 15 total electrons (Phosphorus).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 QuantumPortal. Designed for inquisitive minds.</p>
+    </footer>
+  </div>
+
+  <!-- Core JS Link -->
+  <script src="app.js"></script>
+</body>
+</html>

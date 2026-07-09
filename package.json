@@ -1,0 +1,19 @@
+{
+  "name": "separation-of-mixtures-interactive",
+  "version": "1.0.0",
+  "description": "An interactive, gamified learning portal for separation of mixtures.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8080"
+  },
+  "keywords": [
+    "education",
+    "science",
+    "chemistry",
+    "mixtures",
+    "separation",
+    "game"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
